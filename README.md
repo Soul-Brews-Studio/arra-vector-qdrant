@@ -62,3 +62,5 @@ just check
 just test      # no network
 just prove     # also runs arra's loader and factory (ARRA_SRC=/path/to/arra-oracle-v3); the checkout needs src/vector/engine-registry.ts (arra-oracle-v3 delta or later)
 ```
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.

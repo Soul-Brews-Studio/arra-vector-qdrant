@@ -1,6 +1,6 @@
 {
   "name": "arra-vector-qdrant",
-  "version": "0.1.0",
+  "version": "26.12.8-alpha.1436",
   "description": "Qdrant as an arra vector engine: adapter \"qdrant\" in vector-server.json or ORACLE_VECTOR_DB=qdrant. Moved out of core (arra-oracle-v3 #3143).",
   "entry": "./index.ts",
   "tier": "extra",

@@ -1,6 +1,6 @@
 {
   "name": "arra-vector-qdrant",
-  "version": "0.1.0",
+  "version": "26.12.8-alpha.1436",
   "private": true,
   "type": "module",
   "scripts": { "check": "tsc --noEmit", "test": "bun test" },
