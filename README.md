@@ -38,12 +38,17 @@ Then choose the engine for a collection (Studio, Vector; or `oracle_vector_set`;
 | `dimensions` | asked from the service | skip the `/info` or probe request |
 | `collection` | `oracle_knowledge` | the collection a request without `x-arra-collection` means; `ORACLE_VECTOR_COLLECTION` overrides |
 
-The API key is read from `QDRANT_API_KEY` only. It is never written to a file.
+### Secrets: where the Qdrant API key comes from
+
+The API key is read from `QDRANT_API_KEY` only, by this plugin's own server process, and never written to a file. Core does not send it: the
+`x-arra-engine-config` header carries the Qdrant URL with any user, password and query removed, and no key. Set the variable in the environment arra
+runs in (the plugin server inherits it), then restart or reload plugins. A key typed into `vector-server.json` (`qdrantApiKey`) is no longer used by core and
+is not forwarded.
 
 ## Notes
 
-- Moved out of core in arra-oracle-v3 #3143. While core still carries its own `qdrant`, this plugin is refused at load (`vectorEngines.qdrant is a built-in engine name`): the built-in wins. See `PHASE-B.md`.
-- `vector-proxy-v1` carries no collection name, so one engine server answers its `collection` setting unless the caller sends `x-arra-collection`. arra's client does not send it yet (`PHASE-B.md`, item 1).
+- Moved out of core in arra-oracle-v3 #3143 (phase B): core no longer builds `qdrant`, so this plugin is what answers `adapter: "qdrant"`. Without it installed, a collection naming it fails with "moved to plugin ... which is not installed"; a config that uses only `lancedb` or `sqlite-vec` never needs it. See `PHASE-B.md`.
+- arra's client sends `x-arra-collection` on every request, so one engine server serves all of a deployment's collections (the `collection` setting is only the default for a caller that sends none). It also sends `x-arra-engine-config` (the collection's `model`, `dataPath`, `pythonVersion`, a credential-free `qdrantUrl`, `cfAccountId`; never a key). This server does not read that header yet: its own settings and environment win.
 - Settings come from `plugin.json`; a value saved on the Plugins page reaches `status`, not the server process.
 - Dependencies (`@qdrant/js-client-rest`) are fetched by Bun on first start when the folder has no `node_modules`.
 - `src/adapters/qdrant.ts`, `src/adapter.ts` and `src/types.ts` (lines 1-19 of arra's) are copies. A test pins their sha256; with `ARRA_SRC` set it compares them with arra's files.
