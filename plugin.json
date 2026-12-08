@@ -1,0 +1,27 @@
+{
+  "name": "arra-vector-qdrant",
+  "version": "0.1.0",
+  "description": "Qdrant as an arra vector engine: adapter \"qdrant\" in vector-server.json or ORACLE_VECTOR_DB=qdrant. Moved out of core (arra-oracle-v3 #3143).",
+  "entry": "./index.ts",
+  "tier": "extra",
+  "server": { "command": "bun", "args": ["serve.ts"], "healthPath": "/health", "autostart": true },
+  "vectorEngines": [{ "name": "qdrant", "protocol": "vector-proxy-v1" }],
+  "apiRoutes": [{ "path": "/api/plugins/arra-vector-qdrant/status", "methods": ["GET"], "handler": "status" }],
+  "config": {
+    "qdrantUrl": "http://localhost:6333",
+    "embedEndpoint": "",
+    "embedModel": "",
+    "collection": "oracle_knowledge"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "qdrantUrl": { "type": "string" },
+      "embedEndpoint": { "type": "string" },
+      "embedModel": { "type": "string" },
+      "dimensions": { "type": "integer" },
+      "collection": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}
